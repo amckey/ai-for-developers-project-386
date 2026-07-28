@@ -17,9 +17,11 @@
     "lint:frontend": "npm run lint --workspace frontend",
     "test:frontend": "npm run test --workspace frontend",
     "dev:backend": "cd backend && bundle exec rails server -p 3000",
-    "test:backend": "cd backend && bundle exec rails test"
+    "test:backend": "cd backend && bundle exec rails test",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.0",
     "@stoplight/prism-cli": "5.14.2",
     "@typespec/compiler": "1.14.0",
     "@typespec/http": "1.14.0",
