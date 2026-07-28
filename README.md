@@ -54,6 +54,48 @@ Rails API запускается командой `npm run dev:backend`. Тай�
 - `npm run build:frontend` — обновить API-типы, проверить TypeScript и собрать frontend.
 - `npm run dev:backend` — запустить Rails API на `http://localhost:3000`.
 - `npm run test:backend` — запустить тесты Rails API.
+- `npm run test:e2e` — запустить Playwright в Chromium против реальных Rails API и Vite.
+
+Перед первым локальным E2E-запуском установите браузер: `npx playwright install chromium`. Playwright сам поднимает изолированные Rails и Vite на портах `3100` и `4173`, а после тестов останавливает их. Тесты выполняются одним worker: хранилище Rails находится в памяти одного процесса и является общим для всего запуска.
+
+### Браузерные сценарии
+
+Playwright проверяет все текущие пользовательские страницы и связывает действия владельца и гостя:
+
+- каталог загружает, сортирует и фильтрует типы встреч;
+- владелец валидирует и создает тип, а новый тип появляется в публичном каталоге;
+- гость выбирает реальный рассчитанный слот, проходит валидацию контактов и получает подтверждение;
+- созданное бронирование появляется в хронологическом списке владельца;
+- занятый перед подтверждением слот обновляется без потери введенных контактов;
+- страницы показывают состояния пустого списка, отсутствующего типа, отсутствия слотов, сетевой ошибки и успешного повтора;
+- глобальная навигация и страница `404` возвращают пользователя к рабочему сценарию.
+
+Основные сценарии проходят через Vite proxy к настоящему Rails API. Только состояния, которые нельзя получить через публичный API при обязательных seed-данных, создаются локальной подменой ответа в браузере: пустые списки, сетевой сбой и синтетический `409`. Правила времени, прошедшие встречи, malformed JSON и атомарная гонка остаются в Rails-тестах, где они воспроизводятся детерминированно.
+
+GitHub Actions запускает отдельные jobs для TypeSpec-контракта, frontend, backend и Playwright. При E2E-сбое workflow сохраняет HTML report, trace, screenshot и video в artifact `playwright-report`.
+
+## Коммиты и релизы
+
+Сообщения коммитов следуют [Conventional Commits](https://www.conventionalcommits.org/):
+
+```text
+type(optional-scope): краткое описание
+```
+
+Основные типы: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci` и `chore`. Примеры:
+
+```text
+feat(booking): add slot conflict recovery
+fix(api): reject overlapping bookings
+test(e2e): cover owner booking list
+feat!: require authentication for owner routes
+```
+
+Для pull request рекомендуется squash merge с Conventional Commit заголовком. `fix` повышает patch-версию, `feat` — minor, а `!` или footer `BREAKING CHANGE:` — major. Коммиты `docs`, `test`, `ci` и `chore` сами по себе не создают новую releasable unit для release-please.
+
+Workflow release-please запускается после push в `main`. Он создает или обновляет один release-PR, формирует `CHANGELOG.md` и предлагает версию по SemVer. Первый release-PR обновит `version.txt` с `0.0.0` до `1.0.0`. После merge release-PR workflow создает tag и GitHub Release; следующий `fix` предложит `1.0.1`, а `feat` — `1.1.0`.
+
+В настройках GitHub необходимо разрешить Actions создавать pull requests и выдать workflow read/write permissions. Используется стандартный `GITHUB_TOKEN`, поэтому события от созданного ботом release-PR не запускают другие workflows автоматически. Если проверки самого release-PR станут обязательными, workflow нужно переключить на PAT из repository secret.
 
 ## План реализации
 

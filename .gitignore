@@ -1,5 +1,7 @@
 node_modules/
 build/
+playwright-report/
+test-results/
 .env
 .DS_Store
 backend/log/*.log
