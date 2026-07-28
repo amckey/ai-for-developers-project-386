@@ -1,0 +1,224 @@
+:root {
+  color: #20202a;
+  background: #f8f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 90% 6%, rgba(121, 80, 242, 0.11), transparent 26rem),
+    #f8f7fb;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-header {
+  border-bottom: 1px solid rgba(52, 58, 64, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.app-footer {
+  border-top: 1px solid rgba(52, 58, 64, 0.1);
+  background: #fff;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #25222e;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: linear-gradient(135deg, #7950f2, #4c6ef5);
+  box-shadow: 0 8px 24px rgba(121, 80, 242, 0.28);
+}
+
+.hero-section {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(52, 58, 64, 0.08);
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.96), rgba(245, 241, 255, 0.85)),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(121, 80, 242, 0.05) 48px);
+}
+
+.hero-title {
+  max-width: 760px;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.event-card,
+.booking-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.event-card:hover,
+.booking-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(121, 80, 242, 0.35);
+  box-shadow: 0 18px 50px rgba(51, 41, 82, 0.09);
+}
+
+.empty-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.booking-panel {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.75fr) minmax(360px, 1.4fr) minmax(250px, 0.85fr);
+  min-height: 560px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 24px 70px rgba(49, 46, 75, 0.08);
+}
+
+.booking-summary,
+.booking-calendar,
+.booking-times {
+  min-width: 0;
+  padding: 2rem;
+}
+
+.booking-calendar,
+.booking-times {
+  border-left: 1px solid var(--mantine-color-gray-2);
+}
+
+.booking-calendar .mantine-Calendar-calendarHeader {
+  max-width: none;
+}
+
+.booking-calendar .mantine-Month-month {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.booking-calendar .mantine-Month-day {
+  width: 100%;
+  min-height: 44px;
+}
+
+.time-list {
+  display: grid;
+  max-height: 300px;
+  gap: 0.625rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.time-list button {
+  min-height: 44px;
+}
+
+.booking-form {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.success-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 30px 80px rgba(49, 46, 75, 0.1);
+}
+
+.success-mark {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #20c997, #12b886);
+  font-size: 2rem;
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(18, 184, 134, 0.25);
+}
+
+.not-found-code {
+  margin: 0;
+  color: #7950f2;
+  font-size: clamp(5rem, 18vw, 10rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+@media (max-width: 68em) {
+  .booking-panel {
+    grid-template-columns: minmax(210px, 0.7fr) minmax(330px, 1.3fr);
+  }
+
+  .booking-times {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--mantine-color-gray-2);
+    border-left: 0;
+  }
+
+  .time-list {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    max-height: none;
+  }
+}
+
+@media (max-width: 48em) {
+  .booking-panel {
+    grid-template-columns: 1fr;
+    border-radius: var(--mantine-radius-lg);
+  }
+
+  .booking-summary,
+  .booking-calendar,
+  .booking-times {
+    padding: 1.25rem;
+  }
+
+  .booking-calendar,
+  .booking-times {
+    grid-column: auto;
+    border-top: 1px solid var(--mantine-color-gray-2);
+    border-left: 0;
+  }
+
+  .time-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-footer {
+    height: auto;
+    min-height: 72px;
+  }
+
+  .app-footer .mantine-Group-root {
+    padding-block: 0.75rem;
+  }
+}

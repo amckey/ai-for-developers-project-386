@@ -1,0 +1,33 @@
+{
+  "name": "hexlet-cal-clone-contract",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run generate:api-types && concurrently --kill-others-on-fail --names api,frontend --prefix-colors magenta,cyan \"npm run mock:api:serve\" \"npm run dev:frontend:serve\"",
+    "check": "tsp compile . --no-emit --warn-as-error",
+    "build:api": "tsp compile . --warn-as-error",
+    "mock:api": "npm run build:api && prism mock build/openapi/openapi.yaml",
+    "mock:api:serve": "prism mock build/openapi/openapi.yaml",
+    "generate:api-types": "npm run build:api && openapi-typescript build/openapi/openapi.yaml -o frontend/src/api/schema.d.ts",
+    "dev:frontend": "npm run generate:api-types && npm run dev --workspace frontend",
+    "dev:frontend:serve": "npm run dev --workspace frontend",
+    "build:frontend": "npm run generate:api-types && npm run build --workspace frontend",
+    "lint:frontend": "npm run lint --workspace frontend",
+    "test:frontend": "npm run test --workspace frontend"
+  },
+  "devDependencies": {
+    "@stoplight/prism-cli": "5.14.2",
+    "@typespec/compiler": "1.14.0",
+    "@typespec/http": "1.14.0",
+    "@typespec/openapi3": "1.14.0",
+    "concurrently": "10.0.4",
+    "openapi-typescript": "7.10.1"
+  },
+  "overrides": {
+    "@stoplight/prism-core": "5.8.0",
+    "@stoplight/prism-http": "5.12.0",
+    "@stoplight/prism-http-server": "5.12.0"
+  }
+}
