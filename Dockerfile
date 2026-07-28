@@ -13,7 +13,7 @@ RUN npm run build:frontend
 FROM ruby:4.0.6-slim AS backend-build
 
 RUN apt-get update \
-    && apt-get install --no-install-recommends -y build-essential \
+    && apt-get install --no-install-recommends -y build-essential libyaml-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -24,6 +24,10 @@ COPY backend/Gemfile backend/Gemfile.lock ./
 RUN bundle install
 
 FROM ruby:4.0.6-slim
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y libyaml-0-2 \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 ENV RAILS_ENV=production \
