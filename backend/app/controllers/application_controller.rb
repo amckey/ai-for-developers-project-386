@@ -2,6 +2,10 @@ class ApplicationController < ActionController::API
 	EVENT_TYPE_ID_PATTERN = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 	UTC_DATE_TIME_PATTERN = /\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]00:00)\z/
 
+	def frontend
+		render body: Rails.public_path.join("index.html").binread, content_type: "text/html"
+	end
+
 	rescue_from ActionDispatch::Http::Parameters::ParseError do
 		render_api_error(400, "invalid_input", "Request body must be valid JSON")
 	end
