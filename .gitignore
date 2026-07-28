@@ -2,3 +2,9 @@ node_modules/
 build/
 .env
 .DS_Store
+backend/log/*.log
+backend/tmp/*
+!backend/tmp/.keep
+!backend/tmp/pids/
+backend/tmp/pids/*.pid
+backend/config/master.key

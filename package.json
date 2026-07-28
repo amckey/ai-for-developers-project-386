@@ -15,7 +15,9 @@
     "dev:frontend:serve": "npm run dev --workspace frontend",
     "build:frontend": "npm run generate:api-types && npm run build --workspace frontend",
     "lint:frontend": "npm run lint --workspace frontend",
-    "test:frontend": "npm run test --workspace frontend"
+    "test:frontend": "npm run test --workspace frontend",
+    "dev:backend": "cd backend && bundle exec rails server -p 3000",
+    "test:backend": "cd backend && bundle exec rails test"
   },
   "devDependencies": {
     "@stoplight/prism-cli": "5.14.2",
